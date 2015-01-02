@@ -40,7 +40,7 @@ The relevance of a byte value in the pattern can be determined using the followi
 
 * Similarity weight; a weight to indicate how often a specific pattern byte value at a specific pattern offset is shared across the signatures;
 * Occurrence weight; a weight to indicate how often a specific specific pattern offset is shared across the signatures;
-* Byte value weight; a weight to indicate how "common" a byte value is likely to be, e.g. byte values used in text 'A-Za-z0-9 \t\n\r' or byte values like 0x00, 0x01 and 0xff are considered more "common" and thus get weight lower.
+* Byte value weight; a weight to indicate how "common" a byte value is likely to be, e.g. byte values used in text '[A-Za-z0-9 \t\n\r]' or byte values like 0x00, 0x01 and 0xff are considered more "common" and thus get weight lower.
 
 === Bound scanning tree-based signature scanning
 In bound signature scanning only the parts of the (file) data where the signatures are expected to be are scanned.
