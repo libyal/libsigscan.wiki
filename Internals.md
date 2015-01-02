@@ -14,8 +14,8 @@ Signature scanning approaches:
 * bound signature scanning;
 * unbound signature scanning.
 
-# Brute-force signature scanning
-#The brute-force signature scanning approach consists of comparing every byte in the (file) data to see if it matches the signature.
+## Brute-force signature scanning
+The brute-force signature scanning approach consists of comparing every byte in the (file) data to see if it matches the signature.
 
 ## Bound signature scanning
 The bound signature scanning is to only scan the parts of the (file) data where the signature is expected to be.
