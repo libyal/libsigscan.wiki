@@ -103,7 +103,12 @@ ScanTreePattern {
 [NOTE]
 Signatures that contain patterns with gaps should be "chained" together, hence the term _pattern validation chain_.
 
+**TODO**
+
+http://en.wikipedia.org/wiki/Boyer%E2%80%93Moore%E2%80%93Horspool_algorithm[Boyer-Moore-Horspool algorithm]
+
 === Bound scanning tree-based signature scanning
 In bound signature scanning only the parts of the (file) data where the signatures are expected to be are scanned.
 
 === Unbound scanning tree-based signature scanning
+**TODO**
