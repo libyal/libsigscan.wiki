@@ -8,16 +8,17 @@ In libsigscan terminology:
 * unbounded signature; is a signature that has no fixed location and can appear anywhere in the (file) data.
 
 == Signature scanning
-In the design of libsigscan the following signature scanning approaches were defined:
-
-* brute-force signature scanning;
-* bound scanning tree-based signature scanning;
-* unbound scanning tree-based signature scanning.
+There are various approaches to signature, this paragraph discusses several of them that were involved in the design of libsigscan.
 
 === Brute-force signature scanning
-The brute-force signature scanning approach consists of comparing every byte in the (file) data to see if it matches the signature.
+The brute-force signature scanning approach consists of doing a per signature byte-by-byte comparison of the (file) data.
+
+=== Boyer-Moore-Horspool search
+A string search algorithm more efficient than byte-by-byte comparison is that of http://en.wikipedia.org/wiki/Boyer%E2%80%93Moore%E2%80%93Horspool_algorithm[Boyer-Moore-Horspool search]. It uses a skip value to ignore byte values that do not need to be compared. For very small string sizes the Boyer-Moore-Horspool search offers no advantage over a byte-by-byte comparison.
 
 === Scanning tree-based signature scanning
+The scanning tree is used to scan for all signatures at once. The idea of the scanning tree is similar to that of http://en.wikipedia.org/wiki/Suffix_tree[a suffix tree] (or http://en.wikipedia.org/wiki/Trie[trie] as used in regular expression engines).
+
 Let's take the file header signatures of http://forensicswiki.org/wiki/Windows%5fNT%5fRegistry%5fFile%5f(REGF)[Windows NT Registry File (REGF) format], http://forensicswiki.org/wiki/Extensible%5fStorage%5fEngine%5f(ESE)%5fDatabase%5fFile%5f(EDB)%5fformat[the Extensible Storage Engine (ESE) Database File (EDB) format], http://forensicswiki.org/wiki/LNK[the Windows Shortcut File (LNK) format] and some imaginary format we name XYZ.
 
 [NOTE]
@@ -104,8 +105,6 @@ ScanTreePattern {
 Signatures that contain patterns with gaps should be "chained" together, hence the term _pattern validation chain_.
 
 **TODO**
-
-http://en.wikipedia.org/wiki/Boyer%E2%80%93Moore%E2%80%93Horspool_algorithm[Boyer-Moore-Horspool algorithm]
 
 === Bound scanning tree-based signature scanning
 In bound signature scanning only the parts of the (file) data where the signatures are expected to be are scanned.
