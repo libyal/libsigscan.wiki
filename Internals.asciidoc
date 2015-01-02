@@ -17,9 +17,26 @@ In the design of libsigscan the following signature scanning approaches were def
 === Brute-force signature scanning
 The brute-force signature scanning approach consists of comparing every byte in the (file) data to see if it matches the signature.
 
+=== Scanning tree-based signature scanning
+Let's take the file header signatures of http://forensicswiki.org/wiki/Extensible_Storage_Engine_(ESE)_Database_File_(EDB)_format[the Extensible Storage Engine (ESE) Database File (EDB) format], http://forensicswiki.org/wiki/LNK[the Windows Shortcut File (LNK) format], http://forensicswiki.org/wiki/Windows_NT_Registry_File_(REGF)[Windows NT Registry File (REGF) format] and some imaginary format we name XYZ.
+
+**Note that for signature scanning we do not necessarily have to restrict ourselves to actual file format signatures. E.g. in this example we include the LNK (file) header size 0x4c (L) as part of the signature.**
+
+|===
+| | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15
+| esedb | | | | | 0xef | 0xcd | 0xab | 0x89 | | | | | | | |
+| lnk | L | 0x00 | 0x00 | 0x00 | 0x01 | 0x14 | 0x02 | 0x00 | 0x00 | 0x00 | 0x00 | 0x00 | 0xc0 | 0x00 | 0x00 | 0x00
+| regf | r | e | g | f | | | | | | | | | | | |
+| XYZ | | | | f | | | 0x02 | 0x89 | | | | | | 0x00 | |
+|===
+
+There a multiple aspects of the signatures we could use in scanning:
+
+* the signature offset;
+* the signature pattern;
+* the likelihood of a byte value in the pattern to appear in the (file) data.
+
 === Bound scanning tree-based signature scanning
 In bound signature scanning only the parts of the (file) data where the signatures are expected to be are scanned.
-
-
 
 === Unbound scanning tree-based signature scanning
