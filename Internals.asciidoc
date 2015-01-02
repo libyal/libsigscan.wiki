@@ -18,7 +18,7 @@ In the design of libsigscan the following signature scanning approaches were def
 The brute-force signature scanning approach consists of comparing every byte in the (file) data to see if it matches the signature.
 
 === Scanning tree-based signature scanning
-Let's take the file header signatures of http://forensicswiki.org/wiki/Extensible_Storage_Engine_(ESE)_Database_File_(EDB)_format[the Extensible Storage Engine (ESE) Database File (EDB) format], http://forensicswiki.org/wiki/LNK[the Windows Shortcut File (LNK) format], http://forensicswiki.org/wiki/Windows_NT_Registry_File_(REGF)[Windows NT Registry File (REGF) format] and some imaginary format we name XYZ.
+Let's take the file header signatures of http://forensicswiki.org/wiki/Extensible%5fStorage%5fEngine%5f(ESE)%5fDatabase%5fFile%5f(EDB)%5fformat[the Extensible Storage Engine (ESE) Database File (EDB) format], http://forensicswiki.org/wiki/LNK[the Windows Shortcut File (LNK) format], http://forensicswiki.org/wiki/Windows%5fNT%5fRegistry%5fFile%5f(REGF)[Windows NT Registry File (REGF) format] and some imaginary format we name XYZ.
 
 **Note that for signature scanning we do not necessarily have to restrict ourselves to actual file format signatures. E.g. in this example we include the LNK (file) header size 0x4c (L) as part of the signature.**
 
