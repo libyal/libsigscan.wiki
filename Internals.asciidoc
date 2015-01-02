@@ -18,15 +18,15 @@ In the design of libsigscan the following signature scanning approaches were def
 The brute-force signature scanning approach consists of comparing every byte in the (file) data to see if it matches the signature.
 
 === Scanning tree-based signature scanning
-Let's take the file header signatures of http://forensicswiki.org/wiki/Extensible%5fStorage%5fEngine%5f(ESE)%5fDatabase%5fFile%5f(EDB)%5fformat[the Extensible Storage Engine (ESE) Database File (EDB) format], http://forensicswiki.org/wiki/LNK[the Windows Shortcut File (LNK) format], http://forensicswiki.org/wiki/Windows%5fNT%5fRegistry%5fFile%5f(REGF)[Windows NT Registry File (REGF) format] and some imaginary format we name XYZ.
+Let's take the file header signatures of http://forensicswiki.org/wiki/Windows%5fNT%5fRegistry%5fFile%5f(REGF)[Windows NT Registry File (REGF) format], http://forensicswiki.org/wiki/Extensible%5fStorage%5fEngine%5f(ESE)%5fDatabase%5fFile%5f(EDB)%5fformat[the Extensible Storage Engine (ESE) Database File (EDB) format], http://forensicswiki.org/wiki/LNK[the Windows Shortcut File (LNK) format] and some imaginary format we name XYZ.
 
 **Note that for signature scanning we do not necessarily have to restrict ourselves to actual file format signatures. E.g. in this example we include the LNK (file) header size 0x4c (L) as part of the signature.**
 
 |===
 | | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15
+| regf | r | e | g | f | | | | | | | | | | | |
 | esedb | | | | | 0xef | 0xcd | 0xab | 0x89 | | | | | | | |
 | lnk | L | 0x00 | 0x00 | 0x00 | 0x01 | 0x14 | 0x02 | 0x00 | 0x00 | 0x00 | 0x00 | 0x00 | 0xc0 | 0x00 | 0x00 | 0x00
-| regf | r | e | g | f | | | | | | | | | | | |
 | XYZ | | | | f | | | 0x02 | 0x89 | | | | | | 0x00 | |
 |===
 
@@ -36,11 +36,47 @@ There a multiple aspects of the signatures we could use in scanning:
 * the signature pattern;
 * the likelihood of a byte value in the pattern to appear in the (file) data.
 
-The relevance of a byte value in the pattern can be determined using the following weights.
+The relevance of a pattern byte value and offset can be determined using the following weights:
 
 * Similarity weight; a weight to indicate how often a specific pattern byte value at a specific pattern offset is shared across the signatures;
 * Occurrence weight; a weight to indicate how often a specific specific pattern offset is shared across the signatures;
 * Byte value weight; a weight to indicate how "common" a byte value is likely to be, e.g. byte values used in text [A-Za-z0-9 \t\n\r] or byte values like 0x00, 0x01 and 0xff are considered more "common" and thus get weight lower.
+
+Based on the weights we could state that the higher the weight of a specific pattern byte value and offset the more relevant that value is when comparing the (file) data e.g.
+
+|===
+| Offset | Value(s) | Similarity weight | Occurrence weight | Byte value weight
+| 0 | r, L | 0 | 2 | 0
+| 1 | e, 0x00 | 0 | 2 | 0
+| 2 | g, 0x00 | 0 | 2 | 0
+| 3 | f, 0x00, f | 2 | 2 | 0
+| 4 | 0xef, 0x01 | 0 | 2 | 1
+| 5 | 0xcf, 0x14 | 0 | 2 | 2
+| 6 | 0xab, 0x02, 0x02 | 2 | 2 | 2
+| 7 | 0x89, 0x00, 0x89 | 2 | 2 | 1
+| 8 | 0x00 | 0 | 0 | 0
+| 9 | 0x00 | 0 | 0 | 0
+| 10 | 0x00 | 0 | 0 | 0
+| 11 | 0x00 | 0 | 0 | 0
+| 12 | 0xc0 | 0 | 0 | 1
+| 13 | 0x00, 0x00 | 2 | 0 | 0
+| 14 | 0x00 | 0 | 0 | 0
+| 15 | 0x00 | 0 | 0 | 0
+|===
+
+Use the similarity weight, occurrence weight, byte value weight and pattern offset, in the order mentioned, to determine the highest weight. The pattern byte value and offset with the highest weights is considered the most relevant. In our example this would be the pattern byte values at offset 6.
+
+We now could make a "decision tree" based on the weights, e.g. for the pattern byte values at offset 6:
+```
+ScanTreeNode {
+    pattern_offset = 6
+    byte_values = [
+        0x02: ['lnk', 'XYZ'],
+        0xab: ['esedb']
+    ]
+    no_match = ['regf']
+}
+```
 
 === Bound scanning tree-based signature scanning
 In bound signature scanning only the parts of the (file) data where the signatures are expected to be are scanned.
