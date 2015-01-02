@@ -78,6 +78,12 @@ ScanTreeNode {
 }
 ```
 
+Where:
+
+* if the (file) data matches 0x02 we only have to consider lnk and XYZ being present, and can rule out esedb and regf.
+* if the (file) data matches 0xab we only have to consider esedb being present;
+* if non of the pattern bytes value matched we only have to consider regf being present.
+
 === Bound scanning tree-based signature scanning
 In bound signature scanning only the parts of the (file) data where the signatures are expected to be are scanned.
 
