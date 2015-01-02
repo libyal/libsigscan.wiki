@@ -8,16 +8,18 @@ In libsigscan terminology:
 * unbounded signature; is a signature that has no fixed location and can appear anywhere in the (file) data.
 
 # Signature scanning
-Signature scanning approaches:
+In the design of libsigscan the following signature scanning approaches were defined:
 
 * brute-force signature scanning;
-* bound signature scanning;
-* unbound signature scanning.
+* bound scanning tree-based signature scanning;
+* unbound scanning tree-based signature scanning.
 
 ## Brute-force signature scanning
 The brute-force signature scanning approach consists of comparing every byte in the (file) data to see if it matches the signature.
 
-## Bound signature scanning
-The bound signature scanning is to only scan the parts of the (file) data where the signature is expected to be.
+## Bound scanning tree-based signature scanning
+In bound signature scanning only the parts of the (file) data where the signatures are expected to be are scanned.
 
-## Unbound signature scanning
+
+
+## Unbound scanning tree-based signature scanning
