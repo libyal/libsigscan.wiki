@@ -94,7 +94,7 @@ If there are more than 2 signatures left in the list we repeat the weighing proc
 If there is 1 signature left we create a _pattern validation chain_ in which the longest possible pattern is checked at once.
 ```
 ScanTreePattern {
-    pattern = [0xab, 0xcd, 0xab, 0x89]
+    pattern = [0xef, 0xcd, 0xab, 0x89]
     pattern_offset = 4
     next = None
 }
