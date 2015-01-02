@@ -30,6 +30,8 @@ Let's take the file header signatures of http://forensicswiki.org/wiki/Windows%5
 | XYZ | | | | f | | | 0x02 | 0x89 | | | | | | 0x00 | |
 |===
 
+**Note that XYZ contains gaps in the pattern, this is primarily of the purpose of this example and currently assumed to be occur very rarely in actual (file) formats.**
+
 There a multiple aspects of the signatures we could use in scanning:
 
 * the signature offset;
@@ -83,6 +85,12 @@ Where:
 * if the (file) data matches 0x02 we only have to consider lnk and XYZ being present, and can rule out esedb and regf.
 * if the (file) data matches 0xab we only have to consider esedb being present;
 * if non of the pattern bytes value matched we only have to consider regf being present.
+
+After building the first node we can split the list of signatures into matching and non-matching signatures.
+
+If there are more than 2 signatures left in the list we repeat the weighing process to determine the most relevant pattern byte value and offset in our new lists.
+
+If there is 1 signature left we create a _pattern validation chain_ in which the longest possible pattern is 
 
 === Bound scanning tree-based signature scanning
 In bound signature scanning only the parts of the (file) data where the signatures are expected to be are scanned.
