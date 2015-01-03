@@ -12,6 +12,6 @@ pysigscan.get_version()
 import pysigscan
 
 help(pysigscan)
-help(pysigscan.None)
+help(pysigscan.scanner)
 ```
 
