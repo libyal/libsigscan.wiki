@@ -92,6 +92,9 @@ After building the first node we can split the list of signatures into matching 
 
 If there are more than 2 signatures left in the list we repeat the weighing process to determine the most relevant pattern byte value and offset in our new lists.
 
+[NOTE]
+Signatures that are not covered by nodes in the scan tree so far have to be considered in subsequent byte value checks.
+
 If there is 1 signature left we create a _pattern validation chain_ in which the longest possible pattern is checked at once.
 ```
 ScanTreePattern {
