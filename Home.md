@@ -2,14 +2,17 @@ libsigscan is a library for binary signature scanning.
 
 Project information:
 
+
 * Status: experimental
 * Licence: LGPLv3+
 
 Work in progress:
 
-* initial release sigscan tool
+
+* Unbound scan tree support
 
 Planned:
+
 
 * Multi-threading support
 
