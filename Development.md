@@ -1,17 +1,4 @@
-# Python development
+* [C/C++ development](C-development)
+* [Python development](Python-development)
 
-## Get version
-```
-import pysigscan
-
-pysigscan.get_version()
-```
-
-## Also see
-```
-import pysigscan
-
-help(pysigscan)
-help(pysigscan.None)
-```
 
